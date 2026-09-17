@@ -1,0 +1,36 @@
+{
+  "responses": [
+    {
+      "query": ["hello", "hi", "hey", "greetings"],
+      "response": "Hello! I am CropIntel Assistant. I can help you with crop recommendations, disease diagnosis, weather updates, and navigating our platform. How can I assist you today?"
+    },
+    {
+      "query": ["what can i do on cropintel", "features", "platform guide"],
+      "response": "CropIntel offers several powerful tools: \n1. AI Disease Detector to scan your crop leaves.\n2. Crop Advisory for smart planting.\n3. Precision Analytics Dashboard for IoT and drone data.\n4. Marketplace to rent equipment and buy tools.\n5. Finance portal for government schemes."
+    },
+    {
+      "query": ["disease", "sick plant", "upload image", "crop disease detection"],
+      "response": "You can use our AI Disease Detector by navigating to the 'Disease Detector' tool from the dashboard. Just upload a clear picture of the affected leaf, and our AI will identify the pathogen and suggest chemical/organic treatments."
+    },
+    {
+      "query": ["weather", "rain", "forecast", "climate"],
+      "response": "We have a comprehensive micro-climate tracker. You can view the live weather, humidity, and rainfall forecasts in your Precision Analytics Dashboard or the Weather Tracker page."
+    },
+    {
+      "query": ["schemes", "government", "subsidy", "loans"],
+      "response": "Farmers can explore government schemes like PM-KISAN, KCC loans, and crop insurance subsidies through our Finance & Schemes portal."
+    },
+    {
+      "query": ["soil", "fertilizer", "npk", "health"],
+      "response": "Healthy soil is crucial for maximizing yield. We recommend performing a soil test to check NPK and pH levels. Based on those, you can use our Crop Advisor to get tailored fertilizer recommendations."
+    },
+    {
+      "query": ["irrigation", "water", "drip"],
+      "response": "Our Precision Analytics dashboard helps you monitor soil moisture in real-time. We highly recommend drip or sprinkler irrigation to conserve water and ensure optimal saturation."
+    }
+  ],
+  "fallback_responses": [
+    "I'm operating in offline mode, but I can still assist with farming queries. Try asking me about soil health, crop diseases, irrigation, or fertilizers.",
+    "My connection to the live AI server is limited right now. You can ask me about CropIntel features, best crops for the season, or organic pest control!"
+  ]
+}

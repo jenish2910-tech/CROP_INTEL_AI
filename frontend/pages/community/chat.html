@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://generativelanguage.googleapis.com https://cdn.tailwindcss.com https://code.iconify.design; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' http://localhost:3000;">
+
+  <title>AI Assistant - CropIntel</title>
+  <link rel="icon" type="image/png" href="../../images/logo.png">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Space+Grotesk:wght@700&display=swap');
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .vibrant-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      border: 2px solid white;
+      box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+    }
+
+    .blob-bg {
+      position: absolute;
+      z-index: -1;
+      filter: blur(80px);
+      opacity: 0.6;
+      border-radius: 50%;
+      animation: bpulse 10s infinite alternate;
+    }
+
+    @keyframes bpulse {
+      from {
+        transform: scale(1);
+        opacity: 0.4;
+      }
+
+      to {
+        transform: scale(1.2);
+        opacity: 0.7;
+      }
+    }
+
+    /* Chat Specific Styles */
+    #chat-window {
+      scroll-behavior: smooth;
+    }
+
+    #chat-window::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #chat-window::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 99px;
+    }
+
+    .message {
+      display: flex;
+      flex-direction: column;
+      max-width: 80%;
+      margin-bottom: 1.5rem;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .message.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .message-header {
+      display: flex;
+      items-center gap-2;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+
+    .message-text {
+      padding: 1rem 1.25rem;
+      border-radius: 1.5rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .message.user .message-text {
+      background: #10b981;
+      color: white;
+      border-bottom-right-radius: 0.25rem;
+    }
+
+    .message.bot .message-text {
+      background: white;
+      color: #334155;
+      border: 2px solid #f1f5f9;
+      border-bottom-left-radius: 0.25rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    }
+
+    .timestamp {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-top: 0.25rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .suggestion {
+      cursor: pointer;
+      padding: 0.75rem 1rem;
+      background: white;
+      border: 2px solid #f1f5f9;
+      border-radius: 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #10b981;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .suggestion:hover {
+      background: #10b981;
+      color: white;
+      border-color: #10b981;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1rem;
+      background: white;
+      border-radius: 1rem;
+      max-width: max-content;
+      margin-bottom: 1rem;
+    }
+
+    .typing-indicator span {
+      width: 6px;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 50%;
+      animation: typing 1s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-indicator span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .typing-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-right: 0.5rem;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes typing {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
+
+    #chat-input {
+      resize: none;
+      overflow-y: auto;
+      max-height: 120px;
+    }
+  </style>
+</head>
+
+<body class="h-screen flex flex-col">
+
+  <!-- Dynamic Blobs -->
+  <div class="blob-bg w-[600px] h-[600px] bg-emerald-100 top-[-200px] left-[-100px]"></div>
+  <div class="blob-bg w-[400px] h-[400px] bg-sky-100 bottom-[100px] right-[-100px]"></div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 px-4 py-4 shrink-0">
+    <div class="max-w-6xl mx-auto flex items-center justify-between glass-panel px-6 py-3 rounded-[2.5rem]">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 vibrant-gradient rounded-2xl flex items-center justify-center shadow-lg rotate-3">
+          <iconify-icon icon="lucide:leaf" class="text-white text-2xl"></iconify-icon>
+        </div>
+        <a href="../../index.html" class="text-xl font-black tracking-tight text-slate-900 no-underline">Crop<span
+            class="text-emerald-500">Intel</span></a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="../../index.html" id="backToHomeBtn"
+          class="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-sm transition-colors">
+          <iconify-icon icon="lucide:arrow-left"></iconify-icon> Home
+        </a>
+        <button id="clear-chat-btn"
+          class="w-10 h-10 flex items-center justify-center bg-rose-100 text-rose-500 rounded-xl hover:bg-rose-500 hover:text-white transition-colors"
+          title="Clear Chat">
+          <iconify-icon icon="lucide:trash-2" class="text-lg"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Chat Container -->
+  <main class="flex-grow max-w-6xl mx-auto w-full px-4 pb-6 flex flex-col min-h-0">
+    <div class="glass-panel flex-grow flex flex-col rounded-[2.5rem] overflow-hidden">
+
+      <!-- Chat Header -->
+      <div class="bg-white/50 border-b-2 border-white px-8 py-4 flex items-center gap-4 shrink-0">
+        <div
+          class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center shadow-inner">
+          <iconify-icon icon="lucide:bot" class="text-2xl"></iconify-icon>
+        </div>
+        <div>
+          <h2 class="text-lg font-black text-slate-900">CropIntel Assistant</h2>
+          <p class="text-xs font-bold text-emerald-500 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Online and Ready
+          </p>
+        </div>
+      </div>
+
+      <!-- Chat Window -->
+      <div id="chat-window" class="flex-grow overflow-y-auto p-8 flex flex-col">
+        <!-- Initial suggestions will be injected here by JS -->
+      </div>
+
+      <!-- Image Preview -->
+      <div id="image-preview-container"
+        class="hidden px-8 py-3 bg-emerald-50/50 border-t border-emerald-100 flex items-center gap-4 shrink-0">
+        <div class="relative inline-block">
+          <img id="image-preview" src="" class="h-16 rounded-lg border-2 border-emerald-200 shadow-sm">
+          <button type="button" onclick="clearImage()"
+            class="absolute -top-2 -right-2 w-6 h-6 bg-rose-500 text-white rounded-full flex items-center justify-center text-xs font-bold shadow-md hover:scale-110 transition-transform">
+            <iconify-icon icon="lucide:x"></iconify-icon>
+          </button>
+        </div>
+        <span class="text-sm font-bold text-emerald-700">Image attached for analysis</span>
+      </div>
+
+      <!-- Input Area -->
+      <div class="p-4 bg-white/50 border-t-2 border-white shrink-0">
+        <form id="chat-form" class="flex items-end gap-3 max-w-4xl mx-auto">
+          <input type="file" id="image-input" accept="image/*" class="hidden" onchange="handleImagePreview(event)">
+
+          <button type="button" onclick="document.getElementById('image-input').click()"
+            class="w-12 h-12 shrink-0 flex items-center justify-center bg-sky-50 text-sky-500 rounded-2xl hover:bg-sky-500 hover:text-white transition-colors border-2 border-sky-100 hover:border-sky-500"
+            title="Upload Photo">
+            <iconify-icon icon="lucide:image-plus" class="text-xl"></iconify-icon>
+          </button>
+
+          <div class="flex-grow relative">
+            <textarea id="chat-input" rows="1" placeholder="Ask about crops, diseases, or upload a photo..."
+              class="w-full bg-white border-2 border-slate-200 rounded-2xl pl-6 pr-12 py-3.5 text-sm font-bold focus:outline-none focus:border-emerald-500 transition-colors shadow-sm"
+              required></textarea>
+          </div>
+
+          <button type="submit" id="send-button"
+            class="shrink-0 px-6 h-12 vibrant-gradient text-white rounded-2xl font-black text-sm flex items-center gap-2 hover:shadow-lg hover:shadow-emerald-500/30 transition-all active:scale-95">
+            SEND <iconify-icon icon="lucide:send"></iconify-icon>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    let selectedImageBase64 = null;
+
+    function handleImagePreview(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          document.getElementById('image-preview').src = e.target.result;
+          document.getElementById('image-preview-container').classList.remove('hidden');
+          document.getElementById('image-preview-container').classList.add('flex');
+          window.selectedImageBase64 = e.target.result.split(',')[1];
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function clearImage() {
+      window.selectedImageBase64 = null;
+      document.getElementById('image-input').value = '';
+      document.getElementById('image-preview-container').classList.add('hidden');
+      document.getElementById('image-preview-container').classList.remove('flex');
+    }
+  </script>
+
+  <!-- Load Chat Logic -->
+  <script src="../js/json-chatbot.js"></script>
+  <script src="../js/chat.js"></script>
+
+</body>
+
+</html>

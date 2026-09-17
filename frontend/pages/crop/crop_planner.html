@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Planner AI & Seasonal Calendar - CropIntel</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #064e3b;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --bg-input: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-green: #10b981;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f0fdf4;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: rgba(0, 0, 0, 0.1);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #065f46 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    [data-theme="light"] body {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .nav-brand img {
+      width: 38px;
+      height: 38px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn-nav:hover {
+      background: var(--accent-green);
+      color: white;
+    }
+
+    .hero-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Layout Grid */
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 600px) {
+      .form-group.full {
+        grid-column: span 1;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-green);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Output Display */
+    .plan-header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .crop-title {
+      font-size: 1.8rem;
+      color: var(--accent-green);
+      font-weight: 800;
+    }
+
+    .guide-step {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--accent-green);
+    }
+
+    .guide-step h4 {
+      font-size: 0.98rem;
+      color: var(--accent-green);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .guide-step p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <div class="nav-left">
+        <a href="index.html" class="nav-brand">
+          <img src="images/logo.png" alt="CropIntel Logo" />
+          <span>CropIntel AI</span>
+        </a>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-nav"><i class="fas fa-home"></i> Home</a>
+        <button id="themeToggle" class="btn-nav"><i class="fas fa-moon"></i> Theme</button>
+        <button class="btn-nav logout-btn" onclick="window.handleGlobalLogout(event); return false;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </nav>
+
+    <div class="hero-title">
+      <h1><i class="fas fa-calendar-alt" style="color:#10b981;"></i> AI Crop Planner & Guidelines</h1>
+      <p>Customized Agricultural Roadmap & Seasonal Cultivation Calendar</p>
+    </div>
+
+    <div class="grid-container">
+      <!-- Input Form -->
+      <div class="card">
+        <h3 style="margin-bottom:1.25rem;"><i class="fas fa-sliders"></i> Soil & Field Conditions</h3>
+        <form id="cropPlanForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ph">Soil pH Level</label>
+              <input type="number" step="0.1" id="ph" class="form-control" value="6.5" min="4" max="9" required />
+            </div>
+
+            <div class="form-group">
+              <label for="temperature">Avg Temp (°C)</label>
+              <input type="number" step="1" id="temperature" class="form-control" value="25" required />
+            </div>
+
+            <div class="form-group">
+              <label for="rainfall">Rainfall (mm)</label>
+              <input type="number" step="1" id="rainfall" class="form-control" value="800" required />
+            </div>
+
+            <div class="form-group">
+              <label for="soil">Soil Type</label>
+              <select id="soil" class="form-control" required>
+                <option value="Loamy">Loamy Soil</option>
+                <option value="Clay">Clay Soil</option>
+                <option value="Black">Black Cotton Soil</option>
+                <option value="Sandy">Sandy Soil</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="season">Season</label>
+              <select id="season" class="form-control" required>
+                <option value="Monsoon">Monsoon (Kharif)</option>
+                <option value="Winter">Winter (Rabi)</option>
+                <option value="Summer">Summer (Zaid)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="demand">Market Demand</label>
+              <select id="demand" class="form-control" required>
+                <option value="High">High Demand</option>
+                <option value="Medium">Medium Demand</option>
+                <option value="Low">Low Demand</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="irrigation">Irrigation Method</label>
+              <select id="irrigation" class="form-control" required>
+                <option value="Canal">Canal Irrigation</option>
+                <option value="Drip">Drip Irrigation</option>
+                <option value="Sprinkler">Sprinkler Irrigation</option>
+                <option value="Rainfed">Rainfed</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fertilizer">Fertilizer Used</label>
+              <select id="fertilizer" class="form-control" required>
+                <option value="Urea+DAP">Urea + DAP</option>
+                <option value="NPK 10-26-26">NPK 10-26-26</option>
+                <option value="Single Super Phosphate">Single Super Phosphate</option>
+                <option value="None">None / Organic</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="pest">Pest Issue Status</label>
+              <select id="pest" class="form-control" required>
+                <option value="None">No Active Pest Issues</option>
+                <option value="Stem Borer">Stem Borer</option>
+                <option value="Aphids">Aphids</option>
+                <option value="Bollworm">Bollworm</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" style="margin-top:0.5rem;"><i class="fas fa-magic"></i> Generate Farming Plan</button>
+        </form>
+      </div>
+
+      <!-- Plan Result -->
+      <div class="card" id="planOutput">
+        <div class="plan-header">
+          <div style="font-size:0.85rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:1px; font-weight:700;">Recommended Crop</div>
+          <div class="crop-title" id="cropName">Wheat</div>
+          <p id="guideSubtitle" style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.25rem;">Optimal growing plan tailored to your field conditions</p>
+        </div>
+
+        <div class="guide-step">
+          <h4><i class="fas fa-calendar-check"></i> Timeline (Plant & Harvest)</h4>
+          <p id="stepTimeline">Plant: November - December | Harvest: March - April (110 - 130 days)</p>
+        </div>
+
+        <div class="guide-step">
+          <h4><i class="fas fa-seedling"></i> How to Plant</h4>
+          <p id="stepPlanting">Use a fine, firm seedbed and sow at recommended depth with uniform row spacing.</p>
+        </div>
+
+        <div class="guide-step">
+          <h4><i class="fas fa-flask"></i> Fertilizer Plan</h4>
+          <p id="stepFertilizer">Apply Urea + DAP at sowing, follow up with split nitrogen application during tillering.</p>
+        </div>
+
+        <div class="guide-step">
+          <h4><i class="fas fa-cloud-rain"></i> Ideal Rainfall & Water Needs</h4>
+          <p id="stepWater">Target 350-700 mm rainfall/irrigation during the growing cycle.</p>
+        </div>
+
+        <div class="guide-step">
+          <h4><i class="fas fa-box-open"></i> Post-Harvest Strategy</h4>
+          <p id="stepHarvest">Harvest at grain moisture level of 12-14%, dry thoroughly, and store in cool, ventilated silos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    const cropDatabase = [
+      {
+        name: "Rice",
+        pH: [5.5, 7.0],
+        temp: [20, 35],
+        rain: [800, 1800],
+        soils: ["Clay", "Black"],
+        timeline: "Plant: June-July | Harvest: October-November (110-140 days)",
+        howToPlant: "Prepare a puddled seedbed, maintain standing water during initial establishment, and transplant healthy 21-day seedlings.",
+        fertilizer: "Apply Urea + DAP at transplanting, follow up with top-dressing during tillering and panicle initiation.",
+        water: "Target 800 - 1800 mm of water. Maintain shallow standing water during early tillering.",
+        harvest: "Harvest when 80-85% of grains turn straw golden. Dry to 13% moisture before bag storage."
+      },
+      {
+        name: "Wheat",
+        pH: [6.0, 7.5],
+        temp: [15, 25],
+        rain: [350, 700],
+        soils: ["Loamy", "Clay"],
+        timeline: "Plant: November-December | Harvest: March-April (110-130 days)",
+        howToPlant: "Sow seeds at 4-5 cm depth with row spacing of 20-22 cm in well-tilled loamy soil.",
+        fertilizer: "Apply Urea + DAP at sowing and a balanced NPK top-up during crown root initiation.",
+        water: "Requires 350 - 700 mm. Ensure critical irrigation at crown root initiation and flowering.",
+        harvest: "Harvest when grains become hard and straw turns dry yellow. Store below 12% moisture."
+      },
+      {
+        name: "Maize",
+        pH: [5.8, 7.5],
+        temp: [18, 30],
+        rain: [500, 1200],
+        soils: ["Loamy", "Black"],
+        timeline: "Plant: June-July (Kharif) or Oct-Nov (Rabi) | Harvest: 90-110 days",
+        howToPlant: "Sow on ridges or flat beds with 60 cm row spacing and 20 cm plant spacing.",
+        fertilizer: "Apply DAP at sowing and top-dress Urea at knee-high stage and tasseling.",
+        water: "Requires 500 - 1200 mm. Avoid waterlogging; provide good drainage.",
+        harvest: "Harvest when husk leaves turn yellow-brown and cob kernels dry out."
+      },
+      {
+        name: "Cotton",
+        pH: [6.0, 8.0],
+        temp: [21, 35],
+        rain: [400, 900],
+        soils: ["Black", "Clay"],
+        timeline: "Plant: May-June | Harvest: November-January (150-180 days)",
+        howToPlant: "Plant on ridges or raised beds with drip line placement to optimize boll formation.",
+        fertilizer: "Apply balanced NPK at planting and split nitrogen applications through flowering.",
+        water: "Target 400 - 900 mm water. Use drip irrigation to prevent soil-borne fungal issues.",
+        harvest: "Pick fully opened bolls cleanly during dry weather."
+      }
+    ];
+
+    document.getElementById('cropPlanForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ph = parseFloat(document.getElementById('ph').value);
+      const temp = parseFloat(document.getElementById('temperature').value);
+      const rain = parseFloat(document.getElementById('rainfall').value);
+      const soil = document.getElementById('soil').value;
+      const season = document.getElementById('season').value;
+
+      let bestCrop = cropDatabase[0];
+      let maxScore = -1;
+
+      cropDatabase.forEach(c => {
+        let score = 0;
+        if (ph >= c.pH[0] && ph <= c.pH[1]) score += 30;
+        if (temp >= c.temp[0] && temp <= c.temp[1]) score += 30;
+        if (rain >= c.rain[0] && rain <= c.rain[1]) score += 25;
+        if (c.soils.includes(soil)) score += 15;
+
+        if (score > maxScore) {
+          maxScore = score;
+          bestCrop = c;
+        }
+      });
+
+      document.getElementById('cropName').innerText = bestCrop.name;
+      document.getElementById('guideSubtitle').innerText = `Tailored farming guide for ${season} season on ${soil} soil`;
+      document.getElementById('stepTimeline').innerText = bestCrop.timeline;
+      document.getElementById('stepPlanting').innerText = bestCrop.howToPlant;
+      document.getElementById('stepFertilizer').innerText = bestCrop.fertilizer;
+      document.getElementById('stepWater').innerText = bestCrop.water;
+      document.getElementById('stepHarvest').innerText = bestCrop.harvest;
+    });
+  </script>
+</body>
+
+</html>

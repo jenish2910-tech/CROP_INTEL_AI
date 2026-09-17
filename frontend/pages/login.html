@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - CropIntel</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Space+Grotesk:wght@700&display=swap');
+    body { font-family: 'Outfit', sans-serif; }
+    .blob-bg { position:absolute; z-index:-1; filter:blur(80px); opacity:.6; border-radius:50%; animation:pulse 10s infinite alternate; }
+    @keyframes pulse { from{transform:scale(1);opacity:.4} to{transform:scale(1.2);opacity:.7} }
+    .vibrant-gradient { background: linear-gradient(135deg, #10b981 0%, #34d399 100%); }
+    input:focus { outline: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 overflow-x-hidden">
+
+<!-- Prevent theme flash -->
+<script>(function(){const s=localStorage.getItem('cropintel-theme')||localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);})();</script>
+
+<div class="min-h-screen flex items-stretch relative overflow-hidden">
+  <!-- Decorative blobs -->
+  <div class="blob-bg w-[600px] h-[600px] bg-emerald-200 top-[-200px] left-[-100px]"></div>
+  <div class="blob-bg w-[400px] h-[400px] bg-amber-100 bottom-[-100px] right-[-100px]"></div>
+
+  <!-- Left Panel -->
+  <div class="hidden lg:flex w-1/2 vibrant-gradient p-16 flex-col justify-between relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 border-[40px] border-white/20 rounded-full"></div>
+      <div class="absolute bottom-10 right-10 w-64 h-64 bg-white/20 blur-3xl rounded-full"></div>
+    </div>
+    <div class="relative z-10 flex items-center gap-3">
+      <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-lg rotate-3">
+        <iconify-icon icon="lucide:leaf" class="text-emerald-500 text-3xl"></iconify-icon>
+      </div>
+      <a href="index.html" class="text-3xl font-black tracking-tight text-white no-underline">CropIntel</a>
+    </div>
+    <div class="relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-8">
+        <iconify-icon icon="lucide:sparkles" class="text-white"></iconify-icon>
+        <span class="text-xs font-black text-white uppercase tracking-widest">Future of Farming</span>
+      </div>
+      <h1 class="text-6xl xl:text-8xl font-black leading-tight text-white tracking-tighter mb-8">
+        Harvest the<br><span class="italic text-amber-300">Power</span> of Data.
+      </h1>
+      <p class="text-xl text-white/80 font-medium max-w-md">Join 12,000+ modern farmers using AI to optimize yields, detect diseases, and manage resources sustainably.</p>
+    </div>
+    <div class="relative z-10 flex items-center gap-8">
+      <div class="flex -space-x-4">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-12 h-12 rounded-full border-4 border-emerald-500" alt="farmer">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Anya" class="w-12 h-12 rounded-full border-4 border-emerald-500" alt="farmer">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Raj" class="w-12 h-12 rounded-full border-4 border-emerald-500" alt="farmer">
+      </div>
+      <span class="text-white font-bold text-sm tracking-wide">Trusted by growers worldwide</span>
+    </div>
+  </div>
+
+  <!-- Right Panel: Login Form -->
+  <div class="w-full lg:w-1/2 flex items-center justify-center p-8 lg:p-16 bg-white/50 backdrop-blur-xl">
+    <div class="w-full max-w-md">
+      <!-- Language Selector -->
+      <div class="flex justify-end mb-12">
+        <div class="flex items-center bg-slate-100 px-4 py-2 rounded-2xl border border-slate-200">
+          <iconify-icon icon="lucide:languages" class="text-slate-400 mr-2"></iconify-icon>
+          <select id="langSelect" class="bg-transparent text-xs font-bold text-slate-900 focus:outline-none cursor-pointer">
+            <option value="en">English (US)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-10 text-center lg:text-left">
+        <h2 class="text-4xl font-black text-slate-900 tracking-tighter mb-4">Welcome Back</h2>
+        <p class="text-slate-500 font-medium">Securely sign in to your agricultural workspace.</p>
+      </div>
+
+      <!-- Login Form — backend logic wired to handleLogin(event) -->
+      <form id="loginForm" onsubmit="handleLogin(event)" novalidate class="space-y-6">
+        <div class="space-y-2">
+          <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Email Address</label>
+          <div class="relative">
+            <iconify-icon icon="lucide:mail" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <input type="email" id="email" placeholder="farmer@cropintel.com" required
+              class="w-full bg-white border-2 border-slate-100 rounded-3xl pl-14 pr-6 py-5 text-sm font-bold focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 transition-all shadow-sm">
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex justify-between items-center px-2">
+            <label class="text-xs font-black text-slate-400 uppercase tracking-widest">Password</label>
+            <a href="forgot-password.html" class="text-xs font-bold text-emerald-500 hover:text-emerald-600">Forgot?</a>
+          </div>
+          <div class="relative">
+            <iconify-icon icon="lucide:lock" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <input type="password" id="password" placeholder="••••••••" required minlength="8"
+              aria-describedby="loginPasswordError"
+              class="w-full bg-white border-2 border-slate-100 rounded-3xl pl-14 pr-14 py-5 text-sm font-bold focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 transition-all shadow-sm">
+            <button type="button" onclick="togglePassword()"
+              class="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors">
+              <iconify-icon icon="lucide:eye" id="password-eye" class="text-xl"></iconify-icon>
+            </button>
+          </div>
+          <div class="field-error text-red-500 text-xs font-semibold pl-2" id="loginPasswordError" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" id="btn-signin" onclick="handleLogin(event)"
+          class="w-full py-5 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-3xl transition-all shadow-xl shadow-emerald-500/20 active:scale-95 text-lg cursor-pointer">
+          SIGN IN TO DASHBOARD
+        </button>
+      </form>
+
+      <div class="mt-10 pt-10 border-t border-slate-100 text-center">
+        <p class="text-slate-500 font-medium mb-6">Don't have an account yet?</p>
+        <a href="register.html"
+          class="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 text-white font-black rounded-2xl hover:bg-emerald-500 transition-all shadow-lg active:scale-95">
+          CREATE NEW ACCOUNT
+          <iconify-icon icon="lucide:arrow-right-circle" class="text-xl"></iconify-icon>
+        </a>
+      </div>
+
+      <div class="mt-12 flex justify-center gap-8">
+        <a href="privacy-policy.html" class="text-xs font-black text-slate-300 uppercase tracking-widest hover:text-emerald-500 transition-colors">Privacy Policy</a>
+        <a href="terms-and-conditions.html" class="text-xs font-black text-slate-300 uppercase tracking-widest hover:text-emerald-500 transition-colors">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="../js/auth.js"></script>
+<script src="js/login.js"></script>
+<script src="../js/login.js"></script>
+<script src="agri-helpers.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    redirectIfLoggedIn();
+  });
+
+  // Language selector wires to i18n system if present
+  const langSelect = document.getElementById('langSelect');
+  if (langSelect) {
+    langSelect.value = localStorage.getItem('cropintel-lang') || 'en';
+    langSelect.addEventListener('change', e => {
+      localStorage.setItem('cropintel-lang', e.target.value);
+      location.reload();
+    });
+  }
+</script>
+</body>
+</html>

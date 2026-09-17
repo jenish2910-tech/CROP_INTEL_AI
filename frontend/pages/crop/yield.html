@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CropIntel Yield Forecasting - ML-Powered XGBoost Model for Agricultural Yield Predictions">
+  <title>Yield Forecasting AI - CropIntel</title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Space+Grotesk:wght@700&display=swap');
+    body { font-family: 'Outfit', sans-serif; background-color: #f8fafc; color: #0f172a; overflow-x: hidden; }
+    .vibrant-gradient { background: linear-gradient(135deg, #10b981 0%, #34d399 100%); }
+    .vibrant-card { background: white; border: 2px solid transparent; transition: all 0.5s cubic-bezier(0.175,0.885,0.32,1.275); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05); }
+    .vibrant-card:hover { border-color: #10b981; box-shadow: 0 30px 60px -15px rgba(16,185,129,0.15); }
+    .telemetry-font { font-family: 'Space Grotesk', sans-serif; }
+    .blob-bg { position: absolute; z-index: -1; filter: blur(80px); opacity: .6; border-radius: 50%; animation: blobpulse 10s infinite alternate; }
+    @keyframes blobpulse { from{transform:scale(1);opacity:.4} to{transform:scale(1.2);opacity:.7} }
+    .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; height:4px; width:0; background:#fbbf24; transition:all 0.3s; border-radius:99px; }
+    .nav-link:hover::after { width:100%; }
+  </style>
+</head>
+<body>
+<div class="min-h-screen relative flex flex-col">
+  <div class="blob-bg w-[600px] h-[600px] bg-emerald-200 top-[-200px] right-[-100px]"></div>
+  <div class="blob-bg w-[400px] h-[400px] bg-amber-100 bottom-[-100px] left-[-100px]"></div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 px-4 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between bg-white/80 backdrop-blur-xl border-2 border-slate-100 px-6 py-3 rounded-[2.5rem] shadow-xl shadow-slate-200/50">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 vibrant-gradient rounded-2xl flex items-center justify-center shadow-lg rotate-3">
+          <iconify-icon icon="lucide:leaf" class="text-white text-2xl"></iconify-icon>
+        </div>
+        <a href="../../index.html" class="text-xl font-black tracking-tight text-slate-900 no-underline">Crop<span class="text-emerald-500">Intel</span></a>
+      </div>
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="../../index.html" class="nav-link relative text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">Dashboard</a>
+        <a href="../marketplace/marketplace.html" class="nav-link relative text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">Marketplace</a>
+        <a href="../finance/scheme.html" class="nav-link relative text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">Schemes</a>
+        
+        <a href="/chat" class="nav-link relative text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">AI Chat</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="relative" id="notifWrapper">
+          <button id="notifBtn" onclick="toggleNotif()" class="w-10 h-10 flex items-center justify-center rounded-2xl bg-slate-50 border-2 border-slate-100 hover:bg-emerald-50 transition-colors relative">
+            <iconify-icon icon="lucide:bell" class="text-slate-500 text-xl"></iconify-icon>
+            <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white"></span>
+          </button>
+          <div id="notifPanel" style="display:none;position:absolute;top:calc(100% + 12px);right:0;width:320px;background:white;border:2px solid #f1f5f9;border-radius:1.5rem;box-shadow:0 25px 60px -15px rgba(0,0,0,0.12);z-index:9999;overflow:hidden;">
+            <div style="background:linear-gradient(135deg,#10b981,#34d399);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <iconify-icon icon="lucide:bell" style="color:white;font-size:18px;"></iconify-icon>
+                <span style="color:white;font-weight:800;font-size:14px;">Notifications</span>
+              </div>
+              <span style="background:rgba(255,255,255,0.25);color:white;font-size:10px;font-weight:900;padding:2px 8px;border-radius:99px;">3 NEW</span>
+            </div>
+            <div style="max-height:300px;overflow-y:auto;">
+              <div style="padding:14px 20px;border-bottom:1px solid #f1f5f9;display:flex;gap:12px;align-items:flex-start;">
+                <div style="width:36px;height:36px;background:#d1fae5;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+                  <iconify-icon icon="lucide:leaf" style="color:#10b981;font-size:16px;"></iconify-icon>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:#0f172a;">Disease Alert</div>
+                  <div style="font-size:12px;color:#64748b;margin-top:2px;">New blight risk detected in your region. Check crop health.</div>
+                  <div style="font-size:10px;color:#94a3b8;margin-top:4px;">2 min ago</div>
+                </div>
+              </div>
+              <div style="padding:14px 20px;border-bottom:1px solid #f1f5f9;display:flex;gap:12px;align-items:flex-start;">
+                <div style="width:36px;height:36px;background:#fef3c7;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+                  <iconify-icon icon="lucide:cloud-rain" style="color:#f59e0b;font-size:16px;"></iconify-icon>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:#0f172a;">Weather Update</div>
+                  <div style="font-size:12px;color:#64748b;margin-top:2px;">Heavy rainfall expected tomorrow. Plan irrigation accordingly.</div>
+                  <div style="font-size:10px;color:#94a3b8;margin-top:4px;">1 hour ago</div>
+                </div>
+              </div>
+              <div style="padding:14px 20px;display:flex;gap:12px;align-items:flex-start;">
+                <div style="width:36px;height:36px;background:#ede9fe;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+                  <iconify-icon icon="lucide:indian-rupee" style="color:#8b5cf6;font-size:16px;"></iconify-icon>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:#0f172a;">Scheme Deadline</div>
+                  <div style="font-size:12px;color:#64748b;margin-top:2px;">PM-KISAN installment due this week. Verify bank details.</div>
+                  <div style="font-size:10px;color:#94a3b8;margin-top:4px;">Yesterday</div>
+                </div>
+              </div>
+            </div>
+            <div style="padding:12px 20px;border-top:1px solid #f1f5f9;text-align:center;">
+              <a href="" style="font-size:12px;font-weight:800;color:#10b981;text-decoration:none;">View All Notifications &#x2192;</a>
+            </div>
+          </div>
+        </div>
+        <a href="../../login.html" class="hidden md:flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white text-sm font-black rounded-2xl hover:bg-emerald-500 transition-all">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow max-w-7xl mx-auto px-6 py-12 lg:py-16 w-full">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 border border-emerald-200 mb-6">
+        <iconify-icon icon="lucide:bar-chart-2" class="text-emerald-600 text-lg"></iconify-icon>
+        <span class="text-xs font-black text-emerald-700 uppercase tracking-widest">Predictive Analytics</span>
+      </div>
+      <h1 class="text-5xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-none mb-6">
+        Yield Forecasting <br><span class="text-emerald-500 italic">AI Model</span>
+      </h1>
+      <p class="text-slate-500 text-lg font-medium">Machine learning powered predictions based on regional weather, historical production, and soil parameters.</p>
+    </div>
+
+    <!-- Grid Container -->
+    <div class="grid lg:grid-cols-12 gap-10">
+      <!-- Input Form Card -->
+      <div class="lg:col-span-7 vibrant-card rounded-[3rem] p-8 lg:p-12">
+        <h2 class="text-2xl font-black text-slate-900 mb-8 flex items-center gap-3">
+          <iconify-icon icon="lucide:sliders" class="text-emerald-500 text-2xl"></iconify-icon>
+          Enter Farm Parameters
+        </h2>
+
+        <form id="yieldForm" class="space-y-6">
+          <div>
+            <label for="crop" class="block text-sm font-bold text-slate-700 mb-2">Select Crop</label>
+            <select id="crop" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-5 py-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" required>
+              <option value="Wheat">Wheat</option>
+              <option value="Rice">Rice</option>
+              <option value="Maize">Maize</option>
+              <option value="Cotton(lint)">Cotton</option>
+              <option value="Sugarcane">Sugarcane</option>
+              <option value="Arhar/Tur">Arhar / Tur</option>
+              <option value="Bajra">Bajra</option>
+              <option value="Barley">Barley</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="season" class="block text-sm font-bold text-slate-700 mb-2">Season</label>
+              <select id="season" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-5 py-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" required>
+                <option value="Kharif">Kharif</option>
+                <option value="Rabi">Rabi</option>
+                <option value="Whole Year">Whole Year</option>
+                <option value="Summer">Summer</option>
+              </select>
+            </div>
+            <div>
+              <label for="year" class="block text-sm font-bold text-slate-700 mb-2">Year</label>
+              <input type="number" id="year" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-5 py-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" value="2026" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="state" class="block text-sm font-bold text-slate-700 mb-2">State / Region</label>
+            <select id="state" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-5 py-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" required>
+              <option value="Punjab">Punjab</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Gujarat">Gujarat</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="area" class="block text-sm font-bold text-slate-700 mb-2">Farm Area (Hectares)</label>
+              <input type="number" step="0.1" id="area" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-5 py-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" value="5" required />
+            </div>
+            <div>
+              <label for="production" class="block text-sm font-bold text-slate-700 mb-2">Total Production (Tonnes)</label>
+              <input type="number" step="0.1" id="production" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-5 py-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" value="22" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="rainfall" class="block text-sm font-bold text-slate-700 mb-2">Annual Rainfall (mm)</label>
+            <input type="number" step="1" id="rainfall" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-5 py-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-500" value="650" required />
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm uppercase tracking-widest rounded-2xl transition-all shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2">
+            <iconify-icon icon="lucide:calculator" class="text-xl"></iconify-icon> PREDICT CROP YIELD
+          </button>
+        </form>
+      </div>
+
+      <!-- Result Card -->
+      <div class="lg:col-span-5 flex flex-col">
+        <div class="vibrant-card rounded-[3rem] p-8 lg:p-12 text-center h-full flex flex-col justify-between" id="resultCard">
+          <div>
+            <div class="w-20 h-20 vibrant-gradient rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-xl shadow-emerald-500/30">
+              <iconify-icon icon="lucide:trending-up" class="text-white text-4xl"></iconify-icon>
+            </div>
+            <span class="px-4 py-1.5 bg-emerald-100 text-emerald-700 text-xs font-black rounded-full uppercase tracking-widest" id="yieldBadge">Forecast Standby</span>
+            
+            <div class="telemetry-font text-6xl font-black text-slate-900 my-6" id="yieldValue">--</div>
+            <div class="text-sm font-bold text-slate-400 uppercase tracking-widest" id="yieldUnit">Tonnes / Hectare</div>
+          </div>
+
+          <div class="mt-8 p-6 bg-slate-50 rounded-3xl border border-slate-100 text-left" id="recBox">
+            <div class="flex items-center gap-2 text-xs font-black text-slate-400 uppercase tracking-widest mb-2">
+              <iconify-icon icon="lucide:lightbulb" class="text-amber-500 text-lg"></iconify-icon> AI Insight
+            </div>
+            <p id="recText" class="text-slate-600 text-sm font-medium leading-relaxed">Fill in your farm details and click 'Predict Crop Yield' to generate ML output.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-white pt-16 pb-8 px-6 mt-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-10 mb-10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center rotate-3" style="background:linear-gradient(135deg,#10b981,#34d399)">
+              <iconify-icon icon="lucide:leaf" class="text-white text-lg"></iconify-icon>
+            </div>
+            <span class="text-lg font-black">Crop<span class="text-emerald-400">Intel</span></span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">High-performance agricultural AI for modern farmers.</p>
+        </div>
+        <div>
+          <h4 class="text-emerald-400 font-black uppercase tracking-widest text-xs mb-4">Tools</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="../disease/ai_disease.html" class="hover:text-white transition-colors">Disease Detector</a></li>
+            <li><a href="crop_advisory.html" class="hover:text-white transition-colors">Crop Advisor</a></li>
+            <li><a href="yield.html" class="hover:text-white transition-colors">Yield Forecast</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-emerald-400 font-black uppercase tracking-widest text-xs mb-4">Resources</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="organic.html" class="hover:text-white transition-colors">Organic Farming</a></li>
+            <li><a href="../finance/scheme.html" class="hover:text-white transition-colors">Govt Schemes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-emerald-400 font-black uppercase tracking-widest text-xs mb-4">Legal</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="../../privacy-policy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="../../terms-and-conditions.html" class="hover:text-white transition-colors">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-800 text-center text-slate-500 text-sm">
+        © 2026 CropIntel AgriTech. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('yieldForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const payload = {
+      crop: document.getElementById('crop').value,
+      season: document.getElementById('season').value,
+      year: parseInt(document.getElementById('year').value),
+      state: document.getElementById('state').value,
+      area: parseFloat(document.getElementById('area').value),
+      production: parseFloat(document.getElementById('production').value),
+      rainfall: parseFloat(document.getElementById('rainfall').value)
+    };
+
+    document.getElementById('yieldValue').innerText = '...';
+
+    try {
+      const res = await fetch('/api/v1/yield/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.status === 'success') {
+        document.getElementById('yieldValue').innerText = data.predicted_yield;
+        document.getElementById('yieldUnit').innerText = data.unit || 'Tonnes / Hectare';
+        document.getElementById('yieldBadge').innerText = `Estimated output for ${payload.crop}`;
+        document.getElementById('recText').innerText = `Based on ${payload.area} hectares in ${payload.state} with ${payload.rainfall}mm rainfall, your estimated yield is ${data.predicted_yield} tonnes/hectare. Maintain optimal irrigation during peak growth stages.`;
+      } else {
+        document.getElementById('yieldValue').innerText = 'Err';
+        document.getElementById('recText').innerText = data.message || 'Unable to predict yield.';
+      }
+    } catch (err) {
+      document.getElementById('yieldValue').innerText = 'Err';
+      document.getElementById('recText').innerText = 'Failed to connect to yield prediction service.';
+    }
+  });
+</script>
+<script>
+  function toggleNotif() {
+    var panel = document.getElementById('notifPanel');
+    if (panel) panel.style.display = (panel.style.display === 'none' || panel.style.display === '') ? 'block' : 'none';
+  }
+  document.addEventListener('click', function(e) {
+    var wrapper = document.getElementById('notifWrapper');
+    if (wrapper && !wrapper.contains(e.target)) {
+      var panel = document.getElementById('notifPanel');
+      if (panel) panel.style.display = 'none';
+    }
+  });
+</script>
+<script src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - CropIntel</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Space+Grotesk:wght@700&display=swap');
+    body { font-family: 'Outfit', sans-serif; }
+    .blob-bg { position:absolute; z-index:-1; filter:blur(80px); opacity:.6; border-radius:50%; animation:bpulse 10s infinite alternate; }
+    @keyframes bpulse { from{transform:scale(1);opacity:.4} to{transform:scale(1.2);opacity:.7} }
+    .vibrant-gradient { background: linear-gradient(135deg, #10b981 0%, #34d399 100%); }
+    input:focus { outline: none; }
+    .step-btn { transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
+    .step-active { background: #10b981; color: white; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 overflow-x-hidden">
+<script>(function(){const s=localStorage.getItem('cropintel-theme');if(s)document.documentElement.setAttribute('data-theme',s);})();</script>
+
+<div class="min-h-screen flex items-stretch relative overflow-hidden">
+  <div class="blob-bg w-[600px] h-[600px] bg-emerald-200 top-[-200px] right-[-100px]"></div>
+  <div class="blob-bg w-[400px] h-[400px] bg-amber-100 bottom-[-100px] left-[-100px]"></div>
+
+  <!-- Left Panel -->
+  <div class="hidden lg:flex w-1/2 vibrant-gradient p-16 flex-col justify-between relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-1/3 left-1/3 w-80 h-80 border-[40px] border-white/20 rounded-full"></div>
+      <div class="absolute bottom-10 right-10 w-64 h-64 bg-white/20 blur-3xl rounded-full"></div>
+      <div class="absolute top-10 left-10 w-32 h-32 bg-white/15 rounded-full"></div>
+    </div>
+    <div class="relative z-10 flex items-center gap-3">
+      <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-lg rotate-3">
+        <iconify-icon icon="lucide:leaf" class="text-emerald-500 text-3xl"></iconify-icon>
+      </div>
+      <a href="index.html" class="text-3xl font-black tracking-tight text-white no-underline">CropIntel</a>
+    </div>
+    <div class="relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-8">
+        <iconify-icon icon="lucide:trending-up" class="text-white"></iconify-icon>
+        <span class="text-xs font-black text-white uppercase tracking-widest">Smart Farming Revolution</span>
+      </div>
+      <h1 class="text-6xl xl:text-7xl font-black leading-tight text-white tracking-tighter mb-8">
+        Your Farm.<br><span class="italic text-amber-300">Smarter.</span><br>Starting Now.
+      </h1>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-white/10 rounded-3xl p-5 backdrop-blur-sm border border-white/15">
+          <div class="text-3xl font-black text-white font-mono">98.4%</div>
+          <div class="text-white/70 text-sm font-medium mt-1">Disease Detection Accuracy</div>
+        </div>
+        <div class="bg-white/10 rounded-3xl p-5 backdrop-blur-sm border border-white/15">
+          <div class="text-3xl font-black text-amber-300 font-mono">12K+</div>
+          <div class="text-white/70 text-sm font-medium mt-1">Active Farmers</div>
+        </div>
+        <div class="bg-white/10 rounded-3xl p-5 backdrop-blur-sm border border-white/15">
+          <div class="text-3xl font-black text-white font-mono">40+</div>
+          <div class="text-white/70 text-sm font-medium mt-1">AI Modules Available</div>
+        </div>
+        <div class="bg-white/10 rounded-3xl p-5 backdrop-blur-sm border border-white/15">
+          <div class="text-3xl font-black text-amber-300 font-mono">Free</div>
+          <div class="text-white/70 text-sm font-medium mt-1">Core Features</div>
+        </div>
+      </div>
+    </div>
+    <div class="relative z-10 flex items-center gap-4">
+      <div class="flex -space-x-4">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Raj" class="w-11 h-11 rounded-full border-4 border-emerald-400" alt="">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Priya" class="w-11 h-11 rounded-full border-4 border-emerald-400" alt="">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Kiran" class="w-11 h-11 rounded-full border-4 border-emerald-400" alt="">
+      </div>
+      <p class="text-white/80 text-sm font-medium">Join thousands of Indian farmers growing smarter</p>
+    </div>
+  </div>
+
+  <!-- Right Panel: Registration Form -->
+  <div class="w-full lg:w-1/2 flex items-center justify-center p-8 lg:p-16 bg-white/50 backdrop-blur-xl overflow-y-auto">
+    <div class="w-full max-w-md py-8">
+      <div class="mb-10 text-center lg:text-left">
+        <h2 class="text-4xl font-black text-slate-900 tracking-tighter mb-3">Create Account</h2>
+        <p class="text-slate-500 font-medium">Start your smart farming journey today. Free forever.</p>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registerForm" onsubmit="handleRegister(event)" novalidate class="space-y-5">
+        <!-- Account Role -->
+        <div class="space-y-2">
+          <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Account Role</label>
+          <div class="relative">
+            <iconify-icon icon="lucide:user-check" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <select id="role" name="role" required
+              class="w-full bg-white border-2 border-slate-100 rounded-3xl pl-14 pr-6 py-4 text-sm font-bold focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 transition-all shadow-sm appearance-none">
+              <option value="farmer">🌾 Farmer (Crop Production & Advisory)</option>
+              <option value="buyer">🛒 Buyer / Trader (Marketplace)</option>
+              <option value="equipment">🚜 Equipment Provider (Rentals)</option>
+              <option value="grocery">🏪 Grocery Merchant</option>
+              <option value="expert">🔬 Agricultural Expert</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="space-y-2">
+          <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Full Name</label>
+          <div class="relative">
+            <iconify-icon icon="lucide:user" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <input type="text" id="fullname" name="fullname" placeholder="Rajesh Kumar" required
+              class="w-full bg-white border-2 border-slate-100 rounded-3xl pl-14 pr-6 py-4 text-sm font-bold focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 transition-all shadow-sm">
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="space-y-2">
+          <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Email Address</label>
+          <div class="relative">
+            <iconify-icon icon="lucide:mail" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <input type="email" id="email" name="email" placeholder="farmer@cropintel.com" required
+              class="w-full bg-white border-2 border-slate-100 rounded-3xl pl-14 pr-6 py-4 text-sm font-bold focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 transition-all shadow-sm">
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="space-y-2">
+          <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Phone (optional)</label>
+          <div class="relative">
+            <iconify-icon icon="lucide:phone" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210"
+              class="w-full bg-white border-2 border-slate-100 rounded-3xl pl-14 pr-6 py-4 text-sm font-bold focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 transition-all shadow-sm">
+          </div>
+        </div>
+
+        <!-- State -->
+        <div class="space-y-2">
+          <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">State</label>
+          <div class="relative">
+            <iconify-icon icon="lucide:map-pin" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <select id="state" name="state"
+              class="w-full bg-white border-2 border-slate-100 rounded-3xl pl-14 pr-6 py-4 text-sm font-bold focus:border-emerald-500 transition-all shadow-sm appearance-none">
+              <option value="">Select your state</option>
+              <option>Andhra Pradesh</option><option>Bihar</option><option>Gujarat</option>
+              <option>Haryana</option><option>Karnataka</option><option>Kerala</option>
+              <option>Madhya Pradesh</option><option>Maharashtra</option><option>Punjab</option>
+              <option>Rajasthan</option><option>Tamil Nadu</option><option>Telangana</option>
+              <option>Uttar Pradesh</option><option>West Bengal</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="space-y-2">
+          <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Password</label>
+          <div class="relative">
+            <iconify-icon icon="lucide:lock" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <input type="password" id="password" name="password" placeholder="••••••••" required minlength="8"
+              aria-describedby="registerPasswordError"
+              class="w-full bg-white border-2 border-slate-100 rounded-3xl pl-14 pr-14 py-4 text-sm font-bold focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 transition-all shadow-sm">
+            <button type="button" onclick="togglePassword()"
+              class="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors">
+              <iconify-icon icon="lucide:eye" id="password-eye" class="text-xl"></iconify-icon>
+            </button>
+          </div>
+          <div class="field-error text-red-500 text-xs font-semibold pl-2" id="registerPasswordError" aria-live="polite"></div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="space-y-2">
+          <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-2">Confirm Password</label>
+          <div class="relative">
+            <iconify-icon icon="lucide:shield-check" class="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></iconify-icon>
+            <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" required
+              class="w-full bg-white border-2 border-slate-100 rounded-3xl pl-14 pr-6 py-4 text-sm font-bold focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 transition-all shadow-sm">
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="flex items-start gap-3 pt-2">
+          <input type="checkbox" id="terms" required class="mt-1 w-5 h-5 rounded accent-emerald-500 flex-shrink-0">
+          <label for="terms" class="text-xs text-slate-500 font-medium leading-relaxed">
+            I agree to CropIntel's
+            <a href="terms-and-conditions.html" class="text-emerald-500 hover:text-emerald-600 font-bold">Terms of Service</a>
+            and
+            <a href="privacy-policy.html" class="text-emerald-500 hover:text-emerald-600 font-bold">Privacy Policy</a>
+          </label>
+        </div>
+
+        <button type="submit" id="register-btn"
+          class="w-full py-5 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-3xl transition-all shadow-xl shadow-emerald-500/20 active:scale-95 text-lg mt-2 relative flex items-center justify-center">
+          <span id="register-text">CREATE MY ACCOUNT</span>
+        </button>
+      </form>
+
+      <div class="mt-8 pt-8 border-t border-slate-100 text-center">
+        <p class="text-slate-500 font-medium mb-5">Already have an account?</p>
+        <a href="login.html" class="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 text-white font-black rounded-2xl hover:bg-emerald-500 transition-all shadow-lg active:scale-95">
+          SIGN IN
+          <iconify-icon icon="lucide:log-in" class="text-xl"></iconify-icon>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="../js/auth.js"></script>
+<script src="js/register.js"></script>
+<script src="../js/register.js"></script>
+<script>
+  function togglePassword() {
+    const pwd = document.getElementById('password');
+    const eye = document.getElementById('password-eye');
+    if (pwd.type === 'password') {
+      pwd.type = 'text';
+      eye.setAttribute('icon', 'lucide:eye-off');
+    } else {
+      pwd.type = 'password';
+      eye.setAttribute('icon', 'lucide:eye');
+    }
+  }
+
+  // Client-side confirm password validation
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    const pwd = document.getElementById('password').value;
+    const cpwd = document.getElementById('confirm_password').value;
+    const err = document.getElementById('registerPasswordError');
+    if (pwd !== cpwd) {
+      e.preventDefault();
+      err.textContent = 'Passwords do not match.';
+      return;
+    }
+    err.textContent = '';
+  });
+</script>
+</body>
+</html>

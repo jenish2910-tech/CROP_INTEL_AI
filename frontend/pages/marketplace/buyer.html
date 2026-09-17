@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buyer Marketplace - CropIntel</title>
+    <link rel="icon" type="image/png" href="/CropIntel/images/logo.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="farmer.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      .hero-section {
+        background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      .hero-section h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .hero-section p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        opacity: 0.95;
+      }
+
+      .marketplace-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        padding: 50px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .marketplace-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .marketplace-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .marketplace-card i {
+        font-size: 3rem;
+        color: #2196f3;
+        margin-bottom: 20px;
+      }
+
+      .marketplace-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .marketplace-card p {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+      }
+
+      .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(33, 150, 243, 0.3);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav-brand">
+          <img src="images/logo.png" alt="CropIntel Logo" class="nav-logo" />
+          <span class="brand-name">CropIntel</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span
+            id="nav-user-name"
+            style="
+              font-size: 0.9rem;
+              color: #2196f3;
+              font-weight: 600;
+              display: none;
+              margin-right: 0.5rem;
+            "
+          ></span>
+          <button
+            id="nav-logout-btn"
+            style="
+              display: none;
+              background: none;
+              border: 1.5px solid #ef5350;
+              color: #ef5350;
+              padding: 0.3rem 0.85rem;
+              border-radius: 8px;
+              cursor: pointer;
+              font-size: 0.85rem;
+              font-weight: 600;
+            "
+          >
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <h1>Welcome to CropIntel Buyer Marketplace</h1>
+        <p>Connect with farmers and get the freshest produce directly</p>
+      </section>
+
+      <section class="marketplace-grid">
+        <div class="marketplace-card">
+          <i class="fas fa-shopping-cart"></i>
+          <h3>Browse Products</h3>
+          <p>Explore fresh agricultural products from verified farmers</p>
+          <a href="marketplace.html" class="btn-primary">View Marketplace</a>
+        </div>
+
+        <div class="marketplace-card">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Track Orders</h3>
+          <p>Follow your orders from farm to doorstep</p>
+          <button onclick="document.getElementById('tracking-modal').style.display='flex'" class="btn-primary">Track Shipment</button>
+        </div>
+
+        <div class="marketplace-card">
+          <i class="fas fa-star"></i>
+          <h3>Farmer Ratings</h3>
+          <p>View reviews and ratings of trusted farmers</p>
+          <button onclick="document.getElementById('ratings-modal').style.display='flex'" class="btn-primary">See Ratings</button>
+        </div>
+
+        <div class="marketplace-card">
+          <i class="fas fa-phone"></i>
+          <h3>Contact Support</h3>
+          <p>Get help with your purchases and orders</p>
+          <a href="contact.html" class="btn-primary">Contact Us</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tracking Modal -->
+    <div id="tracking-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center;">
+      <div style="background:#0f172a; color:white; padding:2rem; border-radius:20px; width:90%; max-width:480px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <h3 style="margin:0;"><i class="fas fa-truck" style="color:#0ea5e9;"></i> Active Order Shipment #TRK-8842</h3>
+          <button onclick="document.getElementById('tracking-modal').style.display='none'" style="background:none; border:none; color:white; cursor:pointer;"><i class="fas fa-times"></i></button>
+        </div>
+        <div style="border-left:2px solid #0ea5e9; padding-left:1.5rem; margin-left:0.5rem;">
+          <div style="margin-bottom:1rem;"><strong style="color:#10b981;">✅ Order Confirmed</strong><br><small style="color:#94a3b8;">Farmer: Rajesh Kumar (Punjab)</small></div>
+          <div style="margin-bottom:1rem;"><strong style="color:#10b981;">✅ Dispatched from Farm</strong><br><small style="color:#94a3b8;">Temp Control Cargo Container #42</small></div>
+          <div style="margin-bottom:1rem;"><strong style="color:#0ea5e9;">🚚 In Transit to Local Logistics Hub</strong><br><small style="color:#94a3b8;">Estimated Delivery: Tomorrow 10:00 AM</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ratings Modal -->
+    <div id="ratings-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center;">
+      <div style="background:#0f172a; color:white; padding:2rem; border-radius:20px; width:90%; max-width:500px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <h3 style="margin:0;"><i class="fas fa-star" style="color:#f59e0b;"></i> Verified Farmer Ratings</h3>
+          <button onclick="document.getElementById('ratings-modal').style.display='none'" style="background:none; border:none; color:white; cursor:pointer;"><i class="fas fa-times"></i></button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div style="background:rgba(255,255,255,0.05); padding:1rem; border-radius:12px;">
+            <strong style="color:#f59e0b;">⭐ 4.9/5 - Rajesh Kumar Organic Farms</strong>
+            <p style="margin:0.25rem 0 0; font-size:0.85rem; color:#cbd5e1;">"Exceptional grain quality, prompt delivery, and transparent pricing."</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.05); padding:1rem; border-radius:12px;">
+            <strong style="color:#f59e0b;">⭐ 4.8/5 - Anand Fruit Estate</strong>
+            <p style="margin:0.25rem 0 0; font-size:0.85rem; color:#cbd5e1;">"Fresh mangoes received in top cold-chain condition."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer style="background: #333; color: white; text-align: center; padding: 20px">
+      <p>&copy; 2026 CropIntel. All rights reserved.</p>
+    </footer>
+
+    <script src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (typeof window.requireAuth === 'function') {
+          if (!window.requireAuth()) return;
+        }
+
+        const user = window.authManager ? window.authManager.getCurrentUser() : null;
+        if (user) {
+          const nameEl = document.getElementById("nav-user-name");
+          const logoutEl = document.getElementById("nav-logout-btn");
+          if (nameEl) {
+            nameEl.textContent = user.fullname || user.email;
+            nameEl.style.display = "inline";
+          }
+          if (logoutEl) {
+            logoutEl.style.display = "inline-block";
+            logoutEl.onclick = (e) => {
+              e.preventDefault();
+              window.authManager.logout();
+            };
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

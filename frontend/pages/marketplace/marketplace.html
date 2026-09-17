@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CropIntel Marketplace - Discover AI tools, equipment rentals, seeds, and farm tech modules">
+  <title>Tools Marketplace - CropIntel</title>
+  <link rel="icon" type="image/png" href="../../images/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Space+Grotesk:wght@700&display=swap');
+    body { font-family: 'Outfit', sans-serif; background-color: #f8fafc; color: #0f172a; overflow-x: hidden; }
+    .vibrant-gradient { background: linear-gradient(135deg, #10b981 0%, #34d399 100%); }
+    .vibrant-card { background: white; border: 2px solid transparent; transition: all 0.5s cubic-bezier(0.175,0.885,0.32,1.275); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05); }
+    .vibrant-card:hover { transform: translateY(-10px) rotate(1deg); border-color: #10b981; box-shadow: 0 30px 60px -15px rgba(16,185,129,0.15); }
+    .telemetry-font { font-family: 'Space Grotesk', sans-serif; }
+    .blob-bg { position: absolute; z-index: -1; filter: blur(80px); opacity: .6; border-radius: 50%; animation: bpulse 10s infinite alternate; }
+    @keyframes bpulse { from{transform:scale(1);opacity:.4} to{transform:scale(1.2);opacity:.7} }
+    .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; height:4px; width:0; background:#fbbf24; transition:all 0.3s; border-radius:99px; }
+    .nav-link:hover::after { width:100%; }
+    .module-card { background: white; border: 4px solid rgba(236,253,245,0.5); border-radius: 3.5rem; padding: 2.5rem; cursor: pointer; transition: all 0.5s cubic-bezier(0.175,0.885,0.32,1.275); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05); }
+    .module-card:hover { transform: translateY(-10px) rotate(1deg); border-color: #10b981; box-shadow: 0 30px 60px -15px rgba(16,185,129,0.15); }
+    .module-card:hover .card-icon { transform: rotate(12deg); }
+    .module-card:hover .card-arrow { transform: translateX(12px); }
+    .card-icon { transition: transform 0.3s; }
+    .card-arrow { transition: transform 0.4s; }
+    input[type=range] { -webkit-appearance: none; width: 100%; height: 8px; border-radius: 99px; background: #e2e8f0; outline: none; cursor: pointer; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #10b981; border: 3px solid white; box-shadow: 0 2px 6px rgba(16,185,129,0.4); }
+  </style>
+</head>
+<body>
+<div class="min-h-screen relative flex flex-col">
+  <div class="blob-bg w-[600px] h-[600px] bg-emerald-100 top-[-200px] left-[-100px]"></div>
+  <div class="blob-bg w-[400px] h-[400px] bg-amber-50 bottom-[100px] right-[-100px]"></div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 px-4 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between bg-white/80 backdrop-blur-xl border-2 border-slate-100 px-6 py-3 rounded-[2.5rem] shadow-xl shadow-slate-200/50">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 vibrant-gradient rounded-2xl flex items-center justify-center shadow-lg rotate-3">
+          <iconify-icon icon="lucide:leaf" class="text-white text-2xl"></iconify-icon>
+        </div>
+        <a href="../../index.html" class="text-xl font-black tracking-tight text-slate-900 no-underline">Crop<span class="text-emerald-500">Intel</span></a>
+      </div>
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="../../index.html" class="nav-link relative text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">Dashboard</a>
+        <a href="marketplace.html" class="nav-link relative text-sm font-bold text-slate-900 transition-colors after:w-full">Marketplace</a>
+        <a href="../../finance/scheme.html" class="nav-link relative text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">Schemes</a>
+        
+        <a href="/chat" class="nav-link relative text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">AI Chat</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="w-10 h-10 flex items-center justify-center rounded-2xl bg-slate-50 border-2 border-slate-100 hover:bg-emerald-50 transition-colors relative">
+          <iconify-icon icon="lucide:bell" class="text-slate-500 text-xl"></iconify-icon>
+          <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white"></span>
+        </button>
+        <a href="../../login.html" class="hidden md:flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white text-sm font-black rounded-2xl hover:bg-emerald-500 transition-all">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow">
+    <!-- Header -->
+    <section class="px-8 pt-12 lg:pt-20 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 border border-emerald-200 mb-6">
+            <iconify-icon icon="lucide:shopping-bag" class="text-emerald-600"></iconify-icon>
+            <span class="text-xs font-black text-emerald-700 uppercase tracking-widest">Tools Marketplace</span>
+          </div>
+          <h1 class="text-5xl lg:text-7xl font-black tracking-tighter text-slate-900 leading-none">
+            Empower Your<br><span class="text-emerald-500 italic">Harvest.</span>
+          </h1>
+        </div>
+        <div class="w-full md:w-96">
+          <div class="relative">
+            <input type="text" id="market-search" placeholder="Search tools, modules, equipment..." oninput="filterModules(this.value)"
+              class="w-full bg-white border-4 border-slate-100 rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-emerald-500 transition-colors shadow-lg shadow-slate-200/50">
+            <button onclick="filterModules(document.getElementById('market-search').value)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 vibrant-gradient rounded-xl flex items-center justify-center text-white shadow-lg hover:scale-105 active:scale-95 transition-transform">
+              <iconify-icon icon="lucide:search" class="text-xl"></iconify-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Cards -->
+      <div class="mb-16">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-black text-slate-900 uppercase tracking-widest">Featured Innovations</h2>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- AI Disease Detector -->
+          <div class="vibrant-card p-1 rounded-[3rem] bg-gradient-to-br from-emerald-400 to-green-500 group overflow-hidden">
+            <div class="bg-white h-full w-full rounded-[2.8rem] p-8 flex flex-col">
+              <div class="flex justify-between items-start mb-6">
+                <div class="w-16 h-16 vibrant-gradient rounded-3xl flex items-center justify-center shadow-xl shadow-emerald-500/30 group-hover:rotate-6 transition-transform">
+                  <iconify-icon icon="lucide:scan-eye" class="text-white text-3xl"></iconify-icon>
+                </div>
+                <span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-black rounded-full">POPULAR</span>
+              </div>
+              <h3 class="text-2xl font-black mb-3">AI Disease Detector</h3>
+              <p class="text-slate-500 font-medium text-sm leading-relaxed mb-8">Real-time leaf analysis using neural networks to identify 40+ pathogens with 98% accuracy.</p>
+              <a href="../disease/ai_disease.html" class="mt-auto px-6 py-3 bg-slate-900 text-white text-xs font-black rounded-2xl flex items-center justify-center gap-2 group-hover:bg-emerald-500 transition-colors">
+                ACTIVATE NOW <iconify-icon icon="lucide:zap" class="text-lg"></iconify-icon>
+              </a>
+            </div>
+          </div>
+          <!-- Yield Forecasting -->
+          <div class="vibrant-card p-8 rounded-[3rem] group">
+            <div class="flex justify-between items-start mb-6">
+              <div class="w-16 h-16 bg-sky-100 rounded-3xl flex items-center justify-center border-2 border-sky-200 group-hover:bg-sky-500 transition-colors">
+                <iconify-icon icon="lucide:bar-chart-3" class="text-sky-500 text-3xl group-hover:text-white"></iconify-icon>
+              </div>
+              <span class="px-3 py-1 bg-sky-100 text-sky-700 text-xs font-black rounded-full">AI-POWERED</span>
+            </div>
+            <h3 class="text-2xl font-black mb-3">Yield Forecasting</h3>
+            <p class="text-slate-500 font-medium text-sm leading-relaxed mb-8">Advanced predictive analytics using historical data and rainfall patterns to estimate output.</p>
+            <a href="../crop/yield.html" class="mt-auto px-6 py-3 bg-slate-50 text-slate-400 text-xs font-black rounded-2xl flex items-center justify-center gap-2 border-2 border-slate-100 hover:border-sky-500 hover:text-sky-600 transition-all">
+              VIEW DETAILS <iconify-icon icon="lucide:arrow-right" class="text-lg"></iconify-icon>
+            </a>
+          </div>
+          <!-- Crop Advisory -->
+          <div class="vibrant-card p-8 rounded-[3rem] group">
+            <div class="flex justify-between items-start mb-6">
+              <div class="w-16 h-16 bg-amber-100 rounded-3xl flex items-center justify-center border-2 border-amber-200 group-hover:bg-amber-500 transition-colors">
+                <iconify-icon icon="lucide:brain-circuit" class="text-amber-500 text-3xl group-hover:text-white"></iconify-icon>
+              </div>
+              <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-black rounded-full">ELITE</span>
+            </div>
+            <h3 class="text-2xl font-black mb-3">Crop Advisor</h3>
+            <p class="text-slate-500 font-medium text-sm leading-relaxed mb-8">AI soil analysis with custom crop selection algorithms for maximum yield output.</p>
+            <a href="../crop/crop_advisory.html" class="mt-auto px-6 py-3 bg-slate-50 text-slate-400 text-xs font-black rounded-2xl flex items-center justify-center gap-2 border-2 border-slate-100 hover:border-amber-500 hover:text-amber-600 transition-all">
+              OPEN ADVISOR <iconify-icon icon="lucide:shield-check" class="text-lg"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid -->
+    <section class="px-8 pb-32 max-w-7xl mx-auto">
+      <div class="flex flex-col lg:grid lg:grid-cols-[260px_1fr] gap-12">
+        <!-- Sidebar Filters -->
+        <aside class="space-y-10">
+          <div>
+            <h4 class="text-sm font-black uppercase tracking-[0.2em] text-slate-900 mb-6">Categories</h4>
+            <ul class="space-y-4">
+              <li class="flex items-center gap-3">
+                <input type="checkbox" id="cat-ai" class="w-5 h-5 rounded-lg border-2 border-slate-200 accent-emerald-500">
+                <label for="cat-ai" class="text-sm font-bold text-slate-500 hover:text-slate-900 cursor-pointer">AI Diagnostics</label>
+              </li>
+
+              <li class="flex items-center gap-3">
+                <input type="checkbox" id="cat-plan" class="w-5 h-5 rounded-lg border-2 border-slate-200 accent-emerald-500" checked>
+                <label for="cat-plan" class="text-sm font-bold text-emerald-600 font-bold cursor-pointer">Planning & Advice</label>
+              </li>
+              <li class="flex items-center gap-3">
+                <input type="checkbox" id="cat-eco" class="w-5 h-5 rounded-lg border-2 border-slate-200 accent-emerald-500">
+                <label for="cat-eco" class="text-sm font-bold text-slate-500 hover:text-slate-900 cursor-pointer">Equipment & Rentals</label>
+              </li>
+              <li class="flex items-center gap-3">
+                <input type="checkbox" id="cat-fin" class="w-5 h-5 rounded-lg border-2 border-slate-200 accent-emerald-500">
+                <label for="cat-fin" class="text-sm font-bold text-slate-500 hover:text-slate-900 cursor-pointer">Finance & Schemes</label>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-black uppercase tracking-[0.2em] text-slate-900 mb-6">Price Range</h4>
+            <div class="space-y-4">
+              <div class="flex justify-between"><span class="text-xs font-bold text-slate-400">Free</span><span class="text-xs font-bold text-slate-400">Premium</span></div>
+              <input type="range" class="w-full" id="price-range" min="0" max="5000" value="2500" oninput="updatePriceLabel(this.value)">
+              <div class="flex justify-between gap-4">
+                <div class="flex-1 bg-white border-2 border-slate-100 p-2 rounded-xl text-center">
+                  <span class="text-xs font-black text-slate-400 block">START</span>
+                  <div class="text-xs font-black">₹0</div>
+                </div>
+                <div class="flex-1 bg-white border-2 border-slate-100 p-2 rounded-xl text-center">
+                  <span class="text-xs font-black text-slate-400 block">LIMIT</span>
+                  <div class="text-xs font-black" id="price-label">₹2,500</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-sm font-black uppercase tracking-[0.2em] text-slate-900 mb-6">Model Type</h4>
+            <ul class="space-y-4">
+              <li class="flex items-center gap-3">
+                <input type="radio" name="type" id="type-sub" class="w-5 h-5 accent-emerald-500" checked>
+                <label for="type-sub" class="text-sm font-bold text-slate-500">Subscription</label>
+              </li>
+              <li class="flex items-center gap-3">
+                <input type="radio" name="type" id="type-pay" class="w-5 h-5 accent-emerald-500">
+                <label for="type-pay" class="text-sm font-bold text-slate-500">Pay-per-use</label>
+              </li>
+              <li class="flex items-center gap-3">
+                <input type="radio" name="type" id="type-free" class="w-5 h-5 accent-emerald-500">
+                <label for="type-free" class="text-sm font-bold text-slate-500">Free</label>
+              </li>
+            </ul>
+          </div>
+          <div class="bg-slate-900 p-8 rounded-[2.5rem] relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/20 blur-3xl"></div>
+            <h5 class="text-white font-black mb-2 relative z-10">Enterprise Plan</h5>
+            <p class="text-slate-400 text-xs leading-relaxed mb-6 relative z-10">Unlock all tools for large-scale industrial farming operations.</p>
+            <a href="../../contact.html" class="block w-full py-3 bg-emerald-500 text-slate-900 text-xs font-black rounded-xl hover:bg-emerald-400 transition-colors relative z-10 text-center">CONTACT SALES</a>
+          </div>
+        </aside>
+
+        <!-- Modules Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-8">
+            <span class="text-sm font-bold text-slate-400">Showing <span class="text-slate-900" id="count">12 modules</span></span>
+            <select onchange="sortModules(this.value)" class="bg-white border-2 border-slate-100 rounded-xl px-4 py-2 text-xs font-bold focus:outline-none">
+              <option value="popular">Most Popular</option>
+              <option value="new">Newest Arrivals</option>
+              <option value="free">Free First</option>
+            </select>
+          </div>
+
+          <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6" id="modules-grid">
+            <!-- Module Cards injected by JS -->
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-white pt-16 pb-8 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-10 mb-10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center rotate-3" style="background:linear-gradient(135deg,#10b981,#34d399)">
+              <iconify-icon icon="lucide:leaf" class="text-white text-lg"></iconify-icon>
+            </div>
+            <span class="text-lg font-black">Crop<span class="text-emerald-400">Intel</span></span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">High-performance agricultural AI for modern farmers.</p>
+        </div>
+        <div>
+          <h4 class="text-emerald-400 font-black uppercase tracking-widest text-xs mb-4">Features</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="../disease/ai_disease.html" class="hover:text-white transition-colors">Disease Detector</a></li>
+            <li><a href="../crop/crop_advisory.html" class="hover:text-white transition-colors">Crop Advisor</a></li>
+            
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-emerald-400 font-black uppercase tracking-widest text-xs mb-4">Commerce</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="equipments.html" class="hover:text-white transition-colors">Equipment Rentals</a></li>
+            <li><a href="barter_exchange.html" class="hover:text-white transition-colors">Barter Exchange</a></li>
+            <li><a href="buyer.html" class="hover:text-white transition-colors">Buyer Portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-emerald-400 font-black uppercase tracking-widest text-xs mb-4">Newsletter</h4>
+          <p class="text-slate-400 text-sm mb-4">Weekly tips on boosting farm profitability.</p>
+          <div class="relative">
+            <input type="email" placeholder="farmer@email.com" class="w-full bg-slate-800 rounded-2xl px-4 py-3.5 text-sm font-bold focus:outline-none border-2 border-transparent focus:border-emerald-500">
+            <button class="absolute right-2 top-2 bottom-2 bg-emerald-500 text-slate-900 font-black px-4 rounded-xl hover:bg-emerald-400 text-xs">JOIN</button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+        <p>© 2026 CropIntel AgriTech. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="../../privacy-policy.html" class="hover:text-white transition-colors">Privacy</a>
+          <a href="../../terms-and-conditions.html" class="hover:text-white transition-colors">Terms</a>
+          <a href="../../cookie-policy.html" class="hover:text-white transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+const modules = [
+  { icon:'lucide:brain-circuit', bg:'bg-emerald-50', iconColor:'text-emerald-500', label:'FREE', labelColor:'text-emerald-600', title:'Crop Advisory', desc:'AI soil analysis and custom crop selection for max yield.', href:'../crop/crop_advisory.html' },
+  { icon:'lucide:cloud-sun', bg:'bg-sky-50', iconColor:'text-sky-500', label:'FREE', labelColor:'text-emerald-600', title:'Weather Tracker', desc:'Hyper-local micro-climate monitoring with UV and moisture sensors.', href:'../weather/weather.html' },
+  { icon:'lucide:calendar-check', bg:'bg-slate-50', iconColor:'text-slate-500', label:'PREMIUM', labelColor:'text-slate-900', title:'Rotation Planner', desc:'Optimize soil health by automating seasonal crop sequences.', href:'../crop/crop_rotation.html' },
+  { icon:'lucide:truck', bg:'bg-violet-50', iconColor:'text-violet-500', label:'₹800/day', labelColor:'text-slate-900', title:'Equipment Rentals', desc:'Rent tractors, harvesters, and precision tools near you.', href:'equipments.html' },
+  { icon:'lucide:handshake', bg:'bg-teal-50', iconColor:'text-teal-500', label:'FREE', labelColor:'text-emerald-600', title:'Barter Exchange', desc:'Trade crops and farm goods with other farmers in your region.', href:'barter_exchange.html' },
+  { icon:'lucide:piggy-bank', bg:'bg-amber-50', iconColor:'text-amber-600', label:'FREE', labelColor:'text-emerald-600', title:'Govt Schemes', desc:'Discover subsidies, KCC loans, and national crop insurance.', href:'../finance/scheme.html' },
+  { icon:'lucide:leaf', bg:'bg-green-50', iconColor:'text-green-500', label:'FREE', labelColor:'text-emerald-600', title:'Crop Calendar', desc:'Full lifecycle timeline for sowing, vegetative, flowering, and harvest.', href:'../crop/cropCalendar.html' },
+  { icon:'lucide:bar-chart-2', bg:'bg-sky-50', iconColor:'text-sky-500', label:'FREE', labelColor:'text-emerald-600', title:'Yield Forecasting', desc:'Predict output using rainfall patterns and historical data.', href:'../crop/yield.html' },
+
+];
+
+let filteredModules = [...modules];
+
+function renderModules() {
+  const grid = document.getElementById('modules-grid');
+  document.getElementById('count').textContent = filteredModules.length + ' modules';
+  if (!filteredModules.length) {
+    grid.innerHTML = '<div class="col-span-3 text-center py-16 text-slate-400 font-bold">No modules found for this search.</div>';
+    return;
+  }
+  grid.innerHTML = filteredModules.map(m => `
+    <div class="module-card ${m.bg} flex flex-col" onclick="window.location='${m.href}'">
+      <div class="w-20 h-20 vibrant-gradient rounded-[2rem] flex items-center justify-center mb-8 shadow-xl shadow-emerald-500/30 card-icon">
+        <iconify-icon icon="${m.icon}" class="text-white text-4xl"></iconify-icon>
+      </div>
+      <h3 class="text-2xl font-black mb-4 text-slate-900">${m.title}</h3>
+      <p class="text-slate-600 font-medium leading-relaxed mb-8 flex-grow text-sm">${m.desc}</p>
+      <div class="flex items-center justify-between">
+        <span class="telemetry-font font-black text-sm ${m.labelColor}">${m.label}</span>
+        <iconify-icon icon="lucide:arrow-right" class="text-emerald-500 text-3xl card-arrow"></iconify-icon>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterModules(query) {
+  const q = query.toLowerCase();
+  filteredModules = modules.filter(m => m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q));
+  renderModules();
+}
+
+function sortModules(val) {
+  if (val === 'free') filteredModules.sort((a,b) => a.label === 'FREE' ? -1 : 1);
+  else if (val === 'new') filteredModules.reverse();
+  renderModules();
+}
+
+function updatePriceLabel(val) {
+  document.getElementById('price-label').textContent = '₹' + parseInt(val).toLocaleString('en-IN');
+}
+
+renderModules();
+</script>
+<script src="../js/auth.js"></script>
+</body>
+</html>
